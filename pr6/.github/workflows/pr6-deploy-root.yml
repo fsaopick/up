@@ -1,0 +1,47 @@
+name: Build and publish PR6 from up
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pr6/**'
+      - '.github/workflows/pr6-deploy-root.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - working-directory: pr6
+        run: flutter pub get
+      - working-directory: pr6
+        run: dart format --output=none --set-exit-if-changed lib test
+      - working-directory: pr6
+        run: flutter analyze
+      - working-directory: pr6
+        run: flutter test
+      - working-directory: pr6
+        run: flutter build web --release --base-href /${{ github.event.repository.name }}/ --dart-define=API_BASE_URL=https://api.example.com/api
+      - run: cp pr6/build/web/index.html pr6/build/web/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pr6/build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

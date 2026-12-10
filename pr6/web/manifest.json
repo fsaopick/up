@@ -1,11 +1,11 @@
 {
-    "name": "pr2",
-    "short_name": "pr2",
+    "name": "VOLT — каталог энергетических напитков",
+    "short_name": "VOLT",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Каталог энергетических напитков VOLT",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
