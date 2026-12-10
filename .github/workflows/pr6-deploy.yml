@@ -27,7 +27,7 @@ jobs:
       - working-directory: pr6
         run: flutter test
       - working-directory: pr6
-        run: flutter build web --release --base-href /${{ github.event.repository.name }}/ --dart-define=API_BASE_URL=https://api.example.com/api
+        run: flutter build web --release --base-href /${{ github.event.repository.name }}/ --dart-define=API_BASE_URL=https://up-123.onrender.com/api
       - run: cp pr6/build/web/index.html pr6/build/web/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
