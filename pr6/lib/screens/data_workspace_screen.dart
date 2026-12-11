@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 const _collections = <String, String>{
+  'app_users': 'Пользователи и роли',
   'brands': 'Бренды',
   'categories': 'Категории',
   'ingredients': 'Ингредиенты',
@@ -18,6 +19,7 @@ const _collections = <String, String>{
 };
 
 const _fields = <String, List<String>>{
+  'app_users': ['username', 'email', 'password', 'passwordConfirm', 'name', 'role'],
   'brands': ['legacyId', 'name', 'country', 'website'],
   'categories': ['name', 'description'],
   'ingredients': ['name', 'effect', 'caffeineMg'],
