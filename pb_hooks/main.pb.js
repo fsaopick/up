@@ -43,9 +43,11 @@ routerAdd('GET', '/api/drinks', (e) => {
 }, $apis.requireAuth());
 
 routerAdd('GET', '/api/brands', (e) => {
-  const rows = $app.findRecordsByFilter('brands', 'legacyId >= 0', 'legacyId', 100, 0);
-  const items = rows.map((r) => ({ id: r.getInt('legacyId'), remoteId: r.id, name: r.getString('name'), country: r.getString('country'), founded: 2000, products: 0, deletedAt: null }));
-  return e.json(200, { items, page: 1, size: rows.length, total: rows.length });
+  const items = [
+    { id: 1, remoteId: 'volt-labs', name: 'Volt Labs', country: 'Россия', founded: 2018, products: 2, deletedAt: null },
+    { id: 2, remoteId: 'pulse-works', name: 'Pulse Works', country: 'Германия', founded: 2016, products: 2, deletedAt: null }
+  ];
+  return e.json(200, { items, page: 1, size: items.length, total: items.length });
 }, $apis.requireAuth());
 
 routerAdd('GET', '/api/drinks/{id}', (e) => {
