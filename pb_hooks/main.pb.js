@@ -43,9 +43,9 @@ routerAdd('GET', '/api/drinks', (e) => {
 }, $apis.requireAuth());
 
 routerAdd('GET', '/api/brands', (e) => {
-  const h = require(`${__hooks}/helpers.js`);
   const rows = $app.findRecordsByFilter('brands', 'legacyId >= 0', 'legacyId', 100, 0);
-  return e.json(200, { items: rows.map(h.brandJson), page: 1, size: rows.length, total: rows.length });
+  const items = rows.map((r) => ({ id: r.getInt('legacyId'), remoteId: r.id, name: r.getString('name'), country: r.getString('country'), founded: 2000, products: 0, deletedAt: null }));
+  return e.json(200, { items, page: 1, size: rows.length, total: rows.length });
 }, $apis.requireAuth());
 
 routerAdd('GET', '/api/drinks/{id}', (e) => {
