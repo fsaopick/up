@@ -76,6 +76,17 @@ class _CatalogScreenState extends State<CatalogScreen> {
               icon: const Icon(Icons.local_drink_outlined),
               label: const Text('Напитки'),
             ),
+            TextButton.icon(
+              onPressed: () => context.go('/calendar'),
+              icon: const Icon(Icons.calendar_month_outlined),
+              label: const Text('Календарь'),
+            ),
+            if (auth.has(Role.librarian))
+              TextButton.icon(
+                onPressed: () => context.go('/data'),
+                icon: const Icon(Icons.table_chart_outlined),
+                label: const Text('Данные'),
+              ),
             if (auth.has(Role.admin))
               TextButton.icon(
                 onPressed: () => context.go('/admin'),
