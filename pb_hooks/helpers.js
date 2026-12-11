@@ -17,6 +17,10 @@ function drinkJson(record) {
   try { b = $app.findRecordById('brands', brand); } catch (_) {} try { c = $app.findRecordById('categories', category); } catch (_) {}
   return { id: record.getInt('legacyId'), remoteId: record.id, name: record.getString('name'), brand: b ? b.getString('name') : brand, flavor: record.getString('flavor'), category: c ? c.getString('name') : category, caffeine: record.getInt('caffeineMg'), volume: record.getInt('volumeMl'), price: record.getFloat('price'), year: record.getInt('year'), sugarFree: record.getBool('sugarFree'), deletedAt: record.getString('deletedAt') || null };
 }
-function brandJson(record) { return { id: record.getInt('legacyId'), remoteId: record.id, name: record.getString('name'), country: record.getString('country'), founded: 2000, products: $app.countRecords('drinks', 'brand = {:id}', { id: record.id }), deletedAt: null }; }
+function brandJson(record) {
+  let products = 0;
+  try { products = $app.findRecordsByFilter('drinks', 'brand = "' + record.id + '"', '', 500, 0).length; } catch (_) {}
+  return { id: record.getInt('legacyId'), remoteId: record.id, name: record.getString('name'), country: record.getString('country'), founded: 2000, products, deletedAt: null };
+}
 function requireManager(e) { if (!manager(e)) throw new ForbiddenError('Только менеджер может изменять каталог'); }
 module.exports = { bodyOf, roleOf, manager, userJson, authJson, findByLegacy, numberValue, drinkJson, brandJson, requireManager };
