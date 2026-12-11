@@ -55,7 +55,7 @@ routerAdd('GET', '/api/drinks/{id}', (e) => {
 
 routerAdd('POST', '/api/drinks', (e) => {
   const h = require(`${__hooks}/helpers.js`); h.requireManager(e); const data = h.bodyOf(e);
-  const duplicate = $app.findRecordsByFilter('drinks', 'name = {:name} && !deletedAt', '', 1, 0, { name: data.name });
+  const duplicate = $app.findRecordsByFilter('drinks', 'name = {:name}', '', 1, 0, { name: data.name });
   if (duplicate.length) return e.json(409, { message: 'Такой напиток уже существует' });
   if (h.numberValue(data.caffeine, data.caffeineMg) > 300) return e.json(422, { message: 'Проверьте данные напитка', errors: { caffeine: 'Не более 300 мг кофеина' } });
   const collection = $app.findCollectionByNameOrId('drinks'); const r = new Record(collection);
