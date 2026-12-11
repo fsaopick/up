@@ -32,8 +32,14 @@ class ApiCatalogRepository implements CatalogRepository {
           .map((x) => parse(Map<String, dynamic>.from(x)))
           .toList(),
       page: (data['page'] as num?)?.toInt() ?? q.page,
-      size: (data['size'] as num?)?.toInt() ?? (data['perPage'] as num?)?.toInt() ?? q.size,
-      total: (data['total'] as num?)?.toInt() ?? (data['totalItems'] as num?)?.toInt() ?? 0,
+      size:
+          (data['size'] as num?)?.toInt() ??
+          (data['perPage'] as num?)?.toInt() ??
+          q.size,
+      total:
+          (data['total'] as num?)?.toInt() ??
+          (data['totalItems'] as num?)?.toInt() ??
+          0,
     );
   }
 
@@ -61,7 +67,10 @@ class ApiCatalogRepository implements CatalogRepository {
   });
   @override
   Future<PageResult<Brand>> findBrands(CatalogQuery q) => guard(() async {
-    final r = await dio.get('/collections/brands/records', queryParameters: {'page': q.page, 'perPage': q.size, 'sort': 'legacyId'});
+    final r = await dio.get(
+      '/collections/brands/records',
+      queryParameters: {'page': q.page, 'perPage': q.size, 'sort': 'legacyId'},
+    );
     return _page(
       r.data,
       (j) => Brand(
