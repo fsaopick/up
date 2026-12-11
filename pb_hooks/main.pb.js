@@ -42,14 +42,6 @@ routerAdd('GET', '/api/drinks', (e) => {
   return e.json(200, { items: rows.slice(start, start + size).map(h.drinkJson), page, size, total: rows.length });
 }, $apis.requireAuth());
 
-routerAdd('GET', '/api/brands', (e) => {
-  const items = [
-    { id: 1, remoteId: 'volt-labs', name: 'Volt Labs', country: 'Россия', founded: 2018, products: 2, deletedAt: null },
-    { id: 2, remoteId: 'pulse-works', name: 'Pulse Works', country: 'Германия', founded: 2016, products: 2, deletedAt: null }
-  ];
-  return e.json(200, { items, page: 1, size: items.length, total: items.length });
-}, $apis.requireAuth());
-
 routerAdd('GET', '/api/drinks/{id}', (e) => {
   const h = require(`${__hooks}/helpers.js`); let r = null; try { r = $app.findFirstRecordByFilter('drinks', 'legacyId = {:id}', { id: h.numberValue(e.request.pathValue('id'), 0) }); } catch (_) {}
   return r ? e.json(200, h.drinkJson(r)) : e.json(404, { message: 'Напиток не найден' });
