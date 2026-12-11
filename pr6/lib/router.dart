@@ -4,6 +4,8 @@ import 'auth/auth_models.dart';
 import 'screens/catalog_screen.dart';
 import 'screens/drink_form_screen.dart';
 import 'screens/auth_screen.dart';
+import 'screens/data_workspace_screen.dart';
+import 'screens/calendar_screen.dart';
 
 GoRouter buildRouter(AuthNotifier auth) => GoRouter(
   refreshListenable: auth,
@@ -34,6 +36,12 @@ GoRouter buildRouter(AuthNotifier auth) => GoRouter(
       path: '/brands',
       builder: (_, __) => const CatalogScreen(showBrands: true),
     ),
+    GoRoute(
+      path: '/data',
+      redirect: (_, __) => auth.has(Role.librarian) ? null : '/forbidden',
+      builder: (_, __) => const DataWorkspaceScreen(),
+    ),
+    GoRoute(path: '/calendar', builder: (_, __) => const CalendarScreen()),
     GoRoute(
       path: '/drinks/new',
       redirect: (_, __) => auth.has(Role.librarian) ? null : '/forbidden',
