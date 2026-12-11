@@ -11,8 +11,7 @@ extension RoleInfo on Role {
 
 Role roleFromJson(dynamic value) => switch ('$value'.toUpperCase()) {
   'ADMIN' => Role.admin,
-  'MANAGER',
-  'LIBRARIAN' => Role.librarian,
+  'MANAGER' || 'LIBRARIAN' => Role.librarian,
   _ => Role.reader,
 };
 
