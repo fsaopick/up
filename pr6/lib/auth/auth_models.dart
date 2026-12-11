@@ -11,6 +11,7 @@ extension RoleInfo on Role {
 
 Role roleFromJson(dynamic value) => switch ('$value'.toUpperCase()) {
   'ADMIN' => Role.admin,
+  'MANAGER',
   'LIBRARIAN' => Role.librarian,
   _ => Role.reader,
 };
@@ -27,7 +28,9 @@ class AppUser {
     required this.role,
   });
   factory AppUser.fromJson(Map<String, dynamic> j) => AppUser(
-    id: (j['id'] as num?)?.toInt() ?? 0,
+    id: j['id'] is num
+        ? (j['id'] as num).toInt()
+        : int.tryParse('${j['id'] ?? ''}') ?? 0,
     name: (j['name'] as String?) ?? (j['username'] as String?) ?? '',
     email: (j['email'] as String?) ?? '',
     role: roleFromJson(j['role']),
