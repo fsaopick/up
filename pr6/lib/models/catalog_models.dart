@@ -25,7 +25,6 @@ class EnergyDrink {
   });
   bool get isDeleted => deletedAt != null;
   Map<String, dynamic> toJson() => {
-    'id': id,
     'name': name,
     'brand': brand,
     'flavor': flavor,
@@ -35,7 +34,6 @@ class EnergyDrink {
     'price': price,
     'year': year,
     'sugarFree': sugarFree,
-    'deletedAt': deletedAt?.toIso8601String(),
   };
   factory EnergyDrink.fromJson(Map<String, dynamic> json) => EnergyDrink(
     id: (json['id'] as num?)?.toInt() ?? 0,
