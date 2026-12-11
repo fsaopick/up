@@ -1,0 +1,5 @@
+.DS_Store
+pocketbase-local/
+pb_data/
+pb_public/
+*.zip
