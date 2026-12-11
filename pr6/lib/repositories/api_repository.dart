@@ -32,8 +32,8 @@ class ApiCatalogRepository implements CatalogRepository {
           .map((x) => parse(Map<String, dynamic>.from(x)))
           .toList(),
       page: (data['page'] as num?)?.toInt() ?? q.page,
-      size: (data['size'] as num?)?.toInt() ?? q.size,
-      total: (data['total'] as num?)?.toInt() ?? 0,
+      size: (data['size'] as num?)?.toInt() ?? (data['perPage'] as num?)?.toInt() ?? q.size,
+      total: (data['total'] as num?)?.toInt() ?? (data['totalItems'] as num?)?.toInt() ?? 0,
     );
   }
 
@@ -65,7 +65,7 @@ class ApiCatalogRepository implements CatalogRepository {
     return _page(
       r.data,
       (j) => Brand(
-        id: (j['id'] as num?)?.toInt() ?? 0,
+        id: (j['legacyId'] as num?)?.toInt() ?? int.tryParse('${j['id']}') ?? 0,
         name: (j['name'] as String?) ?? '',
         country: (j['country'] as String?) ?? '',
         founded: (j['founded'] as num?)?.toInt() ?? 0,
