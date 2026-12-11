@@ -31,7 +31,7 @@ routerAdd('GET', '/api/drinks', (e) => {
   const q = e.request.url.query(); const search = (q.get('search') || '').toLowerCase();
   const category = q.get('category') || ''; const brand = q.get('brand') || '';
   const includeDeleted = q.get('includeDeleted') == 'true';
-  let rows = $app.findRecordsByFilter('drinks', '', 'legacyId', 500, 0);
+  let rows = $app.findRecordsByFilter('drinks', 'legacyId >= 0', 'legacyId', 500, 0);
   rows = rows.filter((r) => includeDeleted || !r.getString('deletedAt'));
   rows = rows.filter((r) => { const x = h.drinkJson(r); return !search || (x.name + ' ' + x.brand + ' ' + x.flavor).toLowerCase().includes(search); });
   rows = rows.filter((r) => !category || h.drinkJson(r).category == category);
@@ -44,7 +44,7 @@ routerAdd('GET', '/api/drinks', (e) => {
 
 routerAdd('GET', '/api/brands', (e) => {
   const h = require(`${__hooks}/helpers.js`);
-  const rows = $app.findRecordsByFilter('brands', '', 'legacyId', 100, 0);
+  const rows = $app.findRecordsByFilter('brands', 'legacyId >= 0', 'legacyId', 100, 0);
   return e.json(200, { items: rows.map(h.brandJson), page: 1, size: rows.length, total: rows.length });
 }, $apis.requireAuth());
 
