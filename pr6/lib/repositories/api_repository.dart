@@ -61,7 +61,7 @@ class ApiCatalogRepository implements CatalogRepository {
   });
   @override
   Future<PageResult<Brand>> findBrands(CatalogQuery q) => guard(() async {
-    final r = await dio.get('/brands', queryParameters: _params(q));
+    final r = await dio.get('/collections/brands/records', queryParameters: {'page': q.page, 'perPage': q.size, 'sort': 'legacyId'});
     return _page(
       r.data,
       (j) => Brand(
